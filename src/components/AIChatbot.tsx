@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import { AuditResult } from "../types";
+import { apiRequest } from "../lib/api";
 
 interface Message {
   role: "user" | "model";
@@ -80,20 +81,14 @@ export default function AIChatbot({ auditContext }: AIChatbotProps) {
         parts: [{ text: msg.text }],
       }));
 
-      const res = await fetch("/api/chat", {
+      const data = await apiRequest<{ success: boolean; reply?: string }>("/api/chat", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           message: textToSend,
           history,
           auditContext,
         }),
       });
-
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || "Failed to fetch response");
-      }
 
       setMessages((prev) => [
         ...prev,

@@ -18,6 +18,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { User as AuthUser, ContributionApplication } from "../types";
+import { apiRequest } from "../lib/api";
 
 interface InternshipSystemProps {
   initialTargetUrl: string;
@@ -74,11 +75,8 @@ export default function InternshipSystem({ initialTargetUrl }: InternshipSystemP
 
   const fetchApplications = async () => {
     try {
-      const res = await fetch("/api/applications");
-      if (res.ok) {
-        const data = await res.json();
-        setApplications(data.applications || []);
-      }
+      const data = await apiRequest<{ applications?: ContributionApplication[] }>("/api/applications");
+      setApplications(Array.isArray(data.applications) ? data.applications : []);
     } catch (err) {
       console.error("Failed to fetch contribution applications", err);
     }
@@ -99,15 +97,13 @@ export default function InternshipSystem({ initialTargetUrl }: InternshipSystemP
       : { email: authEmail };
 
     try {
-      const res = await fetch(endpoint, {
+      const data = await apiRequest<{ user?: AuthUser }> (endpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
 
-      const data = await res.json();
-      if (!res.ok) {
-        setAuthError(data.error || "Authentication failed.");
+      if (!data.user) {
+        setAuthError("Authentication response was invalid. Please try again.");
         return;
       }
 
@@ -117,8 +113,8 @@ export default function InternshipSystem({ initialTargetUrl }: InternshipSystemP
       setEmail(data.user.email);
       setAuthEmail("");
       setAuthName("");
-    } catch (err) {
-      setAuthError("Failed to connect to authentication server.");
+    } catch (err: any) {
+      setAuthError(err?.message || "Failed to connect to authentication server.");
     }
   };
 
@@ -143,9 +139,8 @@ export default function InternshipSystem({ initialTargetUrl }: InternshipSystemP
     }
 
     try {
-      const res = await fetch("/api/applications", {
+      const data = await apiRequest<{ message?: string }>("/api/applications", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           userId: currentUser.id,
           name,
@@ -159,13 +154,7 @@ export default function InternshipSystem({ initialTargetUrl }: InternshipSystemP
         }),
       });
 
-      const data = await res.json();
-      if (!res.ok) {
-        setFormError(data.error || "Failed to submit request.");
-        return;
-      }
-
-      setFormMsg(data.message);
+      setFormMsg(data.message || "Contribution request submitted successfully!");
       fetchApplications();
       // Clear secondary fields
       setCollege("");
@@ -173,27 +162,21 @@ export default function InternshipSystem({ initialTargetUrl }: InternshipSystemP
       setPortfolio("");
       setGithub("");
       setExperience("");
-    } catch (err) {
-      setFormError("Could not connect to the database. Try again.");
+    } catch (err: any) {
+      setFormError(err?.message || "Could not connect to the database. Try again.");
     }
   };
 
   const handleUpdateStatus = async (id: string, newStatus: "Approved 👍" | "Rejected ⚠️") => {
     try {
-      const res = await fetch(`/api/applications/${id}`, {
+      await apiRequest(`/api/applications/${encodeURIComponent(id)}`, {
         method: "PATCH",
-        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ status: newStatus }),
       });
-
-      if (res.ok) {
-        fetchApplications();
-      } else {
-        const data = await res.json();
-        alert(data.error || "Failed to update application status.");
-      }
-    } catch (err) {
+      fetchApplications();
+    } catch (err: any) {
       console.error("Error updating application status", err);
+      alert(err?.message || "Failed to update application status.");
     }
   };
 

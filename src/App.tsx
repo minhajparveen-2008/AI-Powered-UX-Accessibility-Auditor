@@ -18,6 +18,7 @@ import ReportDashboard from "./components/ReportDashboard";
 import InternshipSystem from "./components/InternshipSystem";
 import AIChatbot from "./components/AIChatbot";
 import LandingPage from "./components/LandingPage";
+import { apiRequest } from "./lib/api";
 
 export default function App() {
   const [currentUser, setCurrentUser] = useState<{ email: string; name: string } | null>(() => {
@@ -91,17 +92,15 @@ export default function App() {
     }, 1200);
 
     try {
-      const res = await fetch("/api/audit", {
+      const data = await apiRequest<AuditResult>("/api/audit", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ url: targetUrl, htmlContent }),
       });
 
-      const data = await res.json();
       clearInterval(stepInterval);
 
-      if (!res.ok) {
-        setErrorMsg(data.error || "A connection error occurred. Check server logs.");
+      if (!data || data.success !== true || !data.summary || !Array.isArray(data.findings)) {
+        setErrorMsg("Received an incomplete audit report from the backend. Please try again.");
         setIsLoading(false);
         return;
       }
@@ -110,7 +109,9 @@ export default function App() {
       setIsLoading(false);
     } catch (err: any) {
       clearInterval(stepInterval);
-      setErrorMsg(err.message || "An error occurred during scanning. Make sure the backend is active.");
+      setErrorMsg(
+        err?.message || "An error occurred during scanning. Make sure the backend API is active."
+      );
       setIsLoading(false);
     }
   };

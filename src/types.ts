@@ -49,6 +49,9 @@ export interface Finding {
 
 export interface AuditResult {
   success: boolean;
+  aiPowered?: boolean;
+  analysisMode?: "gemini" | "local-diagnostics";
+  aiWarning?: string;
   url: string;
   title: string;
   domSize: number;

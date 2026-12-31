@@ -44,7 +44,13 @@ export default function ReportDashboard({ report, onRequestContribute }: ReportD
   const [selectedSeverity, setSelectedSeverity] = useState<string>("All");
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
 
-  const { summary, businessImpact, competitorBenchmarking, cardSuggestions, findings } = report;
+  const {
+    summary,
+    businessImpact,
+    competitorBenchmarking = [],
+    cardSuggestions,
+    findings = [],
+  } = report;
 
   // Format data for radar chart
   const radarData = [
@@ -131,6 +137,11 @@ export default function ReportDashboard({ report, onRequestContribute }: ReportD
             <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-emerald-500/10 text-emerald-400 rounded-full border border-emerald-500/20">
               Audit Complete
             </span>
+            {report.analysisMode && (
+              <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-[#151515] text-slate-300 rounded-full border border-[#333]">
+                {report.aiPowered ? "Gemini AI + DOM Engine" : "Live DOM Engine"}
+              </span>
+            )}
           </div>
           <h2 className="text-2xl md:text-3xl font-sans font-medium tracking-tight text-white print:text-slate-900">
             {report.title}
