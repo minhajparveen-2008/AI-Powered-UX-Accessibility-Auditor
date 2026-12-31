@@ -99,6 +99,12 @@ npm run dev
 
 <img width="1901" height="847" alt="image" src="https://github.com/user-attachments/assets/7234f484-00af-48b7-a8ed-4457add77f1e" />
 
+## 🚀 Live Demo
+
+**[AI-Powered UX Accessibility Auditor – View Live](https://ai-ux-auditor-vercel-3g5ibzlvb-310625104203-7174.vercel.app/)**
+
+Deployed on Vercel.
+
 
 ## 🚀 Live Demo
 
