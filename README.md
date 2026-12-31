@@ -105,9 +105,3 @@ npm run dev
 
 Deployed on Vercel.
 
-
-## 🚀 Live Demo
-
-**Deployed Application:** [AI-Powered UX Accessibility Auditor](https://ai-ux-auditor-vercel-ekhxs6jyh-310625104203-7174.vercel.app)
-
-The application is deployed and hosted on Vercel.
