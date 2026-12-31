@@ -76,7 +76,7 @@ npm run dev
 - AI Chatbot
 
 -
-- <img width="1896" height="847" alt="image" src="https://github.com/user-attachments/assets/5305e845-f78f-480a-bb72-48e705ff1f5d" />
+ <img width="1896" height="847" alt="image" src="https://github.com/user-attachments/assets/5305e845-f78f-480a-bb72-48e705ff1f5d" />
 
 
 
@@ -98,3 +98,10 @@ npm run dev
 
 
 <img width="1901" height="847" alt="image" src="https://github.com/user-attachments/assets/7234f484-00af-48b7-a8ed-4457add77f1e" />
+
+
+## 🚀 Live Demo
+
+**Deployed Application:** [AI-Powered UX Accessibility Auditor](https://ai-ux-auditor-vercel-ekhxs6jyh-310625104203-7174.vercel.app)
+
+The application is deployed and hosted on Vercel.
